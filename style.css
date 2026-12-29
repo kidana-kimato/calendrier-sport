@@ -1,0 +1,113 @@
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: linear-gradient(#0f172a, #7f1d1d) fixed;
+  color: white;
+  text-align: center;
+}
+
+h1 { font-size: 2.2rem; color: #fde68a; margin: 0 0 12px; }
+
+.sapin { width: 110px; }
+
+.calendrier {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  align-items: start;
+  gap: 16px;
+  max-width: 850px;
+  margin: 24px auto;
+}
+
+details {
+  box-sizing: border-box;
+  min-height: 126px;
+  padding: 10px;
+  background: linear-gradient(145deg, #22c55e, #14532d);
+  border: 3px solid #fde68a;
+  border-radius: 18px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+
+details:nth-child(even) { background: linear-gradient(145deg, #ef4444, #991b1b); }
+
+details:hover { transform: translateY(-6px) scale(1.04); }
+
+summary {
+  font-size: 2.5rem;
+  font-weight: bold;
+  line-height: 100px;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+
+details[open] { background: #fffbeb; color: #7f1d1d; }
+
+details[open] summary { font-size: 1.3rem; line-height: 1.5; }
+
+details p { font-weight: bold; margin: 8px 0; }
+
+.etoile {
+  display: inline-block;
+  animation: scintiller 1.5s infinite alternate;
+}
+
+@keyframes scintiller {
+  from { opacity: 0.3; transform: scale(0.8); }
+  to   { opacity: 1;   transform: scale(1.3); }
+}
+/* La neige qui tombe */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background-image:
+    radial-gradient(circle, white 3px, transparent 4px),
+    radial-gradient(circle, white 2px, transparent 3px),
+    radial-gradient(circle, white 2px, transparent 3px);
+  background-size: 200px 200px;
+  background-position: 20px 30px, 100px 90px, 160px 170px;
+  animation: neiger 6s linear infinite;
+}
+
+@keyframes neiger {
+  to { background-position: 20px 230px, 100px 290px, 160px 370px; }
+}
+
+/* Le sapin qui se balance */
+.sapin {
+  animation: balancer 2s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+@keyframes balancer {
+  from { transform: rotate(-8deg); }
+  to   { transform: rotate(8deg); }
+}
+
+/* Les cases arrivent à l'ouverture de la page */
+details { animation: arriver 0.8s ease-out backwards; }
+details:nth-child(even) { animation-delay: 0.3s; }
+
+@keyframes arriver {
+  from { opacity: 0; transform: translateY(40px) scale(0.5); }
+}
+
+/* Le défi apparaît en grossissant */
+details[open] p { animation: surprise 0.5s ease-out; }
+
+@keyframes surprise {
+  from { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+}
+
+/* Le titre qui brille */
+h1 { animation: briller 1.5s ease-in-out infinite alternate; }
+
+@keyframes briller {
+  to { text-shadow: 0 0 18px #facc15; }
+}
